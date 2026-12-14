@@ -32,6 +32,18 @@ class TherapistDataAccess {
         }
     }
 
+    static async updateTherapistPassword(therapistId, hashedPassword) {
+        try {
+            const pool = await sql.connect(dbConfig);
+            await pool.request()
+                .input('therapist_id', sql.NVarChar, therapistId)
+                .input('password', sql.NVarChar, hashedPassword)
+                .query(`UPDATE therapists SET password = @password WHERE therapist_id = @therapist_id;`);
+        } catch (error) {
+            throw new Error(`Error updating therapist password: ${error.message}`);
+        }
+    }
+
     static async updateTherapistName(therapistId, newName) {
     try {
         const pool = await sql.connect(dbConfig);
